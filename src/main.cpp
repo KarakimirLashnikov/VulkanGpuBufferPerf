@@ -1,6 +1,7 @@
 #include <iostream>
 
 #include "engine/core/log.hpp"
+#include "engine/vulkan/vulkan_context.hpp"
 
 int main(int argc, char* argv[]) {
     initializeLogging();

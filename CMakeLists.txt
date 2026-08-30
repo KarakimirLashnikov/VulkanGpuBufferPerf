@@ -7,6 +7,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 if(MSVC)
     add_compile_options(/utf-8)
+    # vulkan_win32.h 会 include <windows.h>，其 min/max 宏会与 std::min/std::max 打架，
+    # 表现为 "类函数宏的调用 max 参数不足" + C2589。必须在全局层面压掉。
+    add_compile_definitions(NOMINMAX WIN32_LEAN_AND_MEAN)
 endif()
 
 

@@ -65,10 +65,17 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(shaderc)
 
-add_library(EngineVulkan STATIC impl/vk1_1.cpp)
+add_library(EngineVulkan STATIC impl/vk1_1.cpp
+    vulkan_context.cpp
+    device_selector.cpp
+    vma_impl.cpp)
 add_library(Engine::Vulkan ALIAS EngineVulkan)
 
-target_include_directories(EngineVulkan PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(
+    EngineVulkan PRIVATE 
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/..
+)
 
 target_link_libraries(
     EngineVulkan PUBLIC 
@@ -76,6 +83,9 @@ target_link_libraries(
     volk
     GPUOpen::VulkanMemoryAllocator
     shaderc
+    PRIVATE 
+    Engine::Core
+    Engine::Window
 )
 
 
@@ -89,7 +99,10 @@ elseif(ANDROID)
 endif()
 # 走动态函数（由 volk 提供），避免引用 vulkan-1.lib 的全局符号
 target_compile_definitions(EngineVulkan PUBLIC 
+    VULKAN_HPP_NO_EXCEPTIONS
     VULKAN_HPP_DISPATCH_LOADER_DYNAMIC=1
+    VULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL=0   # 禁用 hpp 自带的 DynamicLoader
     VMA_STATIC_VULKAN_FUNCTIONS=0
     VMA_DYNAMIC_VULKAN_FUNCTIONS=1
 )
+

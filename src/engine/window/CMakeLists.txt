@@ -39,7 +39,7 @@ add_library(Engine::Window ALIAS EngineWindow)
 
 target_include_directories(EngineWindow PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/../core   # log.hpp（EngineCore 的 include 目录是 PRIVATE，不继承）
+    ${CMAKE_CURRENT_SOURCE_DIR}/..
 )
 
 target_link_libraries(EngineWindow

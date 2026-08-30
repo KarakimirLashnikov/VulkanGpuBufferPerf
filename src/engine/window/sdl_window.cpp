@@ -1,6 +1,6 @@
 #include "sdl_window.hpp"
 
-#include "log.hpp"
+#include "core/log.hpp"
 
 #include <SDL3/SDL_error.h>
 #include <SDL3/SDL_init.h>
@@ -332,46 +332,6 @@ void SDLWindow::setFullscreen(const bool fullscreen)
     {
         LOG_WARN("Failed to set window fullscreen={}: {}", fullscreen, SDL_GetError());
     }
-}
-
-// ---------------------------------------------------------------------------
-// Vulkan 集成
-// ---------------------------------------------------------------------------
-
-std::vector<const char *> SDLWindow::getVulkanInstanceExtensions() const
-{
-    Uint32 count{0};
-    // 返回的数组由 SDL 持有，不要释放；只要窗口 / loader 还活着就一直有效
-    const char *const *names{SDL_Vulkan_GetInstanceExtensions(&count)};
-    if (!names)
-    {
-        throw makeSDLError("SDL_Vulkan_GetInstanceExtensions failed");
-    }
-
-    std::vector<const char *> extensions{};
-    extensions.reserve(count);
-    for (Uint32 i{0}; i < count; ++i)
-    {
-        extensions.push_back(names[i]);
-    }
-
-    LOG_DEBUG("Vulkan instance extensions required by SDL: {}", count);
-    for (const char *name : extensions)
-    {
-        LOG_DEBUG("  {}", name);
-    }
-
-    return extensions;
-}
-
-VkSurfaceKHR SDLWindow::createVulkanSurface(const VkInstance instance) const
-{
-    VkSurfaceKHR surface{VK_NULL_HANDLE};
-    if (!SDL_Vulkan_CreateSurface(m_window, instance, nullptr, &surface))
-    {
-        throw makeSDLError("SDL_Vulkan_CreateSurface failed");
-    }
-    return surface;
 }
 
 bool SDLWindow::vSyncEnabled() const noexcept

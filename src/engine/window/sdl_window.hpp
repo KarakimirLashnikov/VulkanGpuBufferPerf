@@ -92,11 +92,6 @@ inline namespace v3
 
         void setEventCallback(EventCallback callback);
 
-        /** @brief 创建 VkInstance 所需的平台相关扩展名。数组由 SDL 持有，指针长期有效。 */
-        std::vector<const char *> getVulkanInstanceExtensions() const;
-        /** @brief 为本窗口创建 VkSurfaceKHR，返回的句柄需由调用方销毁。 */
-        VkSurfaceKHR createVulkanSurface(VkInstance instance) const;
-
         bool vSyncEnabled() const noexcept;
         SDL_Window *nativeHandle() const noexcept;
         SDL_WindowID windowId() const noexcept;
